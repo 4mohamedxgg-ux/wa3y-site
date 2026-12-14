@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وعي - Wa3y</title>
+<style>
+body{font-family:system-ui;background:#0f172a;color:#fff;margin:0;padding:16px}
+h1{text-align:center;color:#38bdf8}
+.card{background:#1e293b;padding:16px;border-radius:16px;margin:12px 0}
+input,textarea{width:100%;padding:10px;margin:6px 0;border-radius:10px;border:0;box-sizing:border-box}
+button{background:#38bdf8;border:0;padding:12px 20px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%}
+img{width:100%;border-radius:12px;margin-top:10px}
+.post{background:#1e293b;padding:14px;border-radius:14px;margin:10px 0}
+</style>
+</head>
+<body>
+<h1>موقع وعي 💡</h1>
+<div class="card">
+<h3>انشر بوست جديد</h3>
+<input id="title" placeholder="عنوان البوست">
+<textarea id="content" placeholder="اكتب هنا..."></textarea>
+<input type="file" id="image">
+<button onclick="publish()">نشر</button>
+</div>
+<div id="posts"></div>
+<script>
+async function load(){
+  let r = await fetch('/api/posts'); let posts
